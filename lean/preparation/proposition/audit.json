@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the smallest order the graph is a simplex and the split recursion is absent. The product is the single simplex bracket.",
+      "clause": "atomfactor",
+      "conclusion": "One sign and tied normalization give the product of the brackets over the distinct leaf sets at every placement. This is the full factorization on page three.",
+      "definitions": "Leaves splits an induced graph along a separator of size dimension and assigns complementary missing edges to the sides. The atom bracket is the determinant of the ordered homogeneous coordinates.",
+      "dependencies": "The splitting result in Theorem 1.2 and the signed multiplication in Lemma 4.2 give the recursion. The simplex normalization on page five closes the base case.",
+      "hypotheses": "The root graph completes to the clique by adding one missing edge at a time and has exactly the minimum edge count. Only genuine decomposition leaves enter the product.",
+      "nonvacuity": "A complete graph on dimension plus one vertices is minimally weakly saturated with an empty completion sequence and has the singleton decomposition.",
+      "quantifiers": "Every dimension from two upward, every labelled order at least dimension plus one, and every valid decomposition leaf multiset of a minimally weakly saturated graph are included.",
+      "scope_and_credit": "Dubin and Peled state the product over the atoms as Theorem 1.4 and give its combinatorial proof on page thirteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c3a53fe91d625b1aae41b51175e4c3fc93174ba2237f3f8b1e0e54f91cf7f39",
+  "repository": "lean4human/L4H-20261215-054926-2FE6-PureConditionFactorsOverAtoms",
+  "reviewer_operation": "site-review-y6wbGAyytPknPkS8tAcjBTFyovFjFYm_EmFKvxqjCH0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every dimension from two upward, every labelled order at least dimension plus one, and every valid decomposition leaf multiset of a minimally weakly saturated graph are included. One sign and tied normalization give the product of the brackets over the distinct leaf sets at every placement. This is the full factorization on page three. The splitting result in Theorem 1.2 and the signed multiplication in Lemma 4.2 give the recursion. The simplex normalization on page five closes the base case. Dubin and Peled state the product over the atoms as Theorem 1.4 and give its combinatorial proof on page thirteen.",
+  "source_digest": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b",
+  "target_id": "proposition"
+}

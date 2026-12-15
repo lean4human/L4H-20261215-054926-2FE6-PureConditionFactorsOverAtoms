@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 1.4. Let r≥4 and let Gbe a minimally Kr-weakly saturated graph on at least\nr−1 vertices. Then the pure condition polynomial of G is\n$P_G=\\pm\\prod_{A\\in\\mathcal A(G)}[A]$.",
+      "id": "atomfactor",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+1 ≤ n → ∀ G : SimpleGraph (Fin n),\n    minimalSat (d+2) G → ∀ L, Leaves (d+2) G Finset.univ L →\n    pureOf (d := d) G (fun p => ∏ A ∈ L.toFinset, bracketValue p A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e34835f81e98dd9fe642337f5e8c622e0fb5c2eb",
+  "reading": {
+    "en": {
+      "contribution": "It gives the factors with their normalization and sign ambiguity.",
+      "credit": "Dubin and Peled prove Theorem 1.4 in Section 4.",
+      "motivation": "The factorization identifies individual leaf sets in a graph polynomial.",
+      "statement": "For every such decomposition, the normalized pure condition of the graph is $\\pm\\prod_A[A]$ over the distinct leaf sets. Equivalently, the tied rigidity determinant equals this product times the tied determinant on the complete graph of anchors, up to one overall sign.",
+      "title": "Factorization of the pure condition over atoms"
+    },
+    "zh": {
+      "contribution": "确定因子的归一化及符号自由度。",
+      "credit": "Dubin 和 Peled 在第四节证明定理 1.4。",
+      "motivation": "分解公式从图的多项式中识别各个叶顶点集。",
+      "statement": "任意这样的分解均给出归一化纯条件 $\\pm\\prod_A[A]$，乘积取遍不同叶集。等价地，固定锚点后的刚性行列式等于此乘积乘以锚点完全图的对应行列式，允许相差一个整体符号。",
+      "title": "纯条件多项式按原子分解"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FE6-PureConditionFactorsOverAtoms",
+  "review_scope": {
+    "boundary_cases": "At simplex order there is a single bracket.",
+    "correspondence": {
+      "conclusion": "For every such decomposition, the normalized pure condition of the graph is $\\pm\\prod_A[A]$ over the distinct leaf sets. Equivalently, the tied rigidity determinant equals this product times the tied determinant on the complete graph of anchors, up to one overall sign.",
+      "correspondence": "A single sign precedes all coordinate assignments. The complete anchor graph uses the same auxiliary points. Equality at all real assignments gives the polynomial identity.",
+      "definitions": "Fix $d\\ge2$ and a simple graph on $n\\ge d+1$ vertices with $dn-\\binom{d+1}2$ edges that can be completed by adding one edge at a time to form a new $K_{d+2}$. Recursively split along separators of size $d$, allocating missing separator edges between sides so each remains minimally weakly saturated. Stop at $d+1$ vertices. For a leaf set $A$, let $[A]$ be the determinant with columns $(p(v),1)$ in increasing label order.",
+      "hypotheses": "The edge count and completion are imposed on the graph and each split is a legal one.",
+      "reviewer": "site-review-y6wbGAyytPknPkS8tAcjBTFyovFjFYm_EmFKvxqjCH0",
+      "scope": "p. 3, Theorem 1.4",
+      "source_statement": "Theorem 1.4. Let r≥4 and let Gbe a minimally Kr-weakly saturated graph on at least\nr−1 vertices. Then the pure condition polynomial of G is\n$P_G=\\pm\\prod_{A\\in\\mathcal A(G)}[A]$."
+    },
+    "dependencies": "Matrix determinants, finite embeddings, multisets and inductive leaves.",
+    "domains": "Real placements and fixed orderings of labelled vertices.",
+    "nonvacuity": "The complete simplex needs no edge additions and gives the leaf case.",
+    "preparer": "site-publication-e34835f81e98dd9fe642337f5e8c622e0fb5c2eb",
+    "reviewer": "site-review-y6wbGAyytPknPkS8tAcjBTFyovFjFYm_EmFKvxqjCH0",
+    "source_sha256": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b",
+    "target_digest": "4ae4d5dbf635f4775d11341557c45c4170205c1f0e383a62cf6497a38f59aad2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 3, Theorem 1.4",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled prove Theorem 1.4 in Section 4.",
+    "revision": "e34835f81e98dd9fe642337f5e8c622e0fb5c2eb",
+    "sha256": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b"
+  },
+  "source_digest": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b",
+  "sources": {
+    "README.md": {
+      "sha256": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef minimalRigid {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n  G.edgeSet.ncard = d*n - Nat.choose (d+1) 2 ∧\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → rankRigid G p\n\nabbrev Bar (d : ℕ) := {ij : Fin d × Fin d // ij.1 ≤ ij.2}\n\nabbrev TiedRow {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) :=\n  {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} ⊕ Bar d\n\nnoncomputable def tiedDet {n d : ℕ} (G : SimpleGraph (Fin n))\n    (a : Fin d ↪ Fin n) (ord : Fin n × Fin d ≃ TiedRow d G)\n    (p : Fin n → Fin d → ℝ) (x : Bar d → Fin d → ℝ) : ℝ :=\n  Matrix.det (fun i z : Fin n × Fin d =>\n    match ord i with\n    | .inl e => rigidityMatrix G p e z\n    | .inr b => if z.1 = a b.val.1 then p z.1 z.2 - x b z.2 else 0)\n\ndef fills {V : Type} (r : ℕ) (G H : SimpleGraph V) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ u v, H.Adj u v ↔ G.Adj u v ∨ (u = x ∧ v = y) ∨ (u = y ∧ v = x)) ∧\n    ∃ S : Finset V, S.card = r ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → H.Adj u v\n\ndef minimalSat {V : Type} [Fintype V] (r : ℕ) (G : SimpleGraph V) : Prop :=\n  Relation.ReflTransGen (fills r) G ⊤ ∧\n    G.edgeSet.ncard = (r-2)*Fintype.card V - Nat.choose (r-1) 2\n\ndef missing {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) :\n    Set (Sym2 (Fin n)) :=\n  {e | ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ ¬ G.Adj x y ∧ e = s(x,y)}\n\ndef attachEdges {n : ℕ} (G : SimpleGraph (Fin n)) (F : Set (Sym2 (Fin n))) :\n    SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ (G.Adj x y ∨ s(x,y) ∈ F)\n  symm := by\n    constructor\n    intro x y h\n    rw [Sym2.eq_swap]\n    exact ⟨h.1.symm, h.2.imp_left (fun hxy => hxy.symm)⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef minimalOn {n : ℕ} (r : ℕ) (G : SimpleGraph (Fin n)) (W : Finset (Fin n)) :=\n  minimalSat r (G.induce (W : Set (Fin n)))\n\ninductive Leaves {n : ℕ} (r : ℕ) :\n    SimpleGraph (Fin n) → Finset (Fin n) → Multiset (Finset (Fin n)) → Prop where\n  | leaf {G W} (size : W.card = r-1) (good : minimalOn r G W) : Leaves r G W {W}\n  | split {G : SimpleGraph (Fin n)} {W U V S : Finset (Fin n)}\n      {F : Set (Sym2 (Fin n))} {L M : Multiset (Finset (Fin n))}\n      (good : minimalOn r G W) (sep : S.card = r-2)\n      (cover : U ∪ V = W) (meet : U ∩ V = S)\n      (left : (U \\ S).Nonempty) (right : (V \\ S).Nonempty)\n      (apart : ∀ u ∈ U \\ S, ∀ v ∈ V \\ S, ¬ G.Adj u v)\n      (edges : F ⊆ missing G S)\n      (first : Leaves r (attachEdges G F) U L)\n      (second : Leaves r (attachEdges G (missing G S \\ F)) V M) :\n      Leaves r G W (L + M)\n\nnoncomputable def bracketValue {n d : ℕ} (p : Fin n → Fin d → ℝ)\n    (A : Finset (Fin n)) : ℝ :=\n  if h : A.card = d+1 then\n    Matrix.det (fun i j : Fin (d+1) =>\n      Fin.lastCases 1 (fun k : Fin d => p (A.orderEmbOfFin h j) k) i)\n  else 0\n\ndef pureOf {n d : ℕ} (G : SimpleGraph (Fin n)) (P : (Fin n → Fin d → ℝ) → ℝ) : Prop :=\n  ∃ (a : Fin d ↪ Fin n) (g : Fin n × Fin d ≃ TiedRow d G)\n    (h : Fin d × Fin d ≃ TiedRow d (⊤ : SimpleGraph (Fin d))) (s : ℝ),\n    (s = 1 ∨ s = -1) ∧ ∀ p x, tiedDet G a g p x =\n      s * tiedDet ⊤ (Function.Embedding.refl (Fin d)) h (p ∘ a) x * P p\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+1 ≤ n → ∀ G : SimpleGraph (Fin n),\n    minimalSat (d+2) G → ∀ L, Leaves (d+2) G Finset.univ L →\n    pureOf (d := d) G (fun p => ∏ A ∈ L.toFinset, bracketValue p A)",
+    "state": "preparing",
+    "target_digest": "4ae4d5dbf635f4775d11341557c45c4170205c1f0e383a62cf6497a38f59aad2"
+  },
+  "target_id": "proposition"
+}
