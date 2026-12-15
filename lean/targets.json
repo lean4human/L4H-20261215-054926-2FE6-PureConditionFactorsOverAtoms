@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4ae4d5dbf635f4775d11341557c45c4170205c1f0e383a62cf6497a38f59aad2",
-      "source": {
-        "revision": "e34835f81e98dd9fe642337f5e8c622e0fb5c2eb",
-        "path": "README.md",
-        "sha256": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 3, Theorem 1.4",
-        "prior_credit": "Dubin and Peled prove Theorem 1.4 in Section 4."
-      },
       "reading": {
         "en": {
           "statement": "For every such decomposition, the normalized pure condition of the graph is $\\pm\\prod_A[A]$ over the distinct leaf sets. Equivalently, the tied rigidity determinant equals this product times the tied determinant on the complete graph of anchors, up to one overall sign.",
@@ -36,7 +23,44 @@
           "title": "纯条件多项式按原子分解",
           "value": "分解公式从图的多项式中识别各个叶顶点集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At simplex order there is a single bracket.",
+        "correspondence": {
+          "conclusion": "For every such decomposition, the normalized pure condition of the graph is $\\pm\\prod_A[A]$ over the distinct leaf sets. Equivalently, the tied rigidity determinant equals this product times the tied determinant on the complete graph of anchors, up to one overall sign.",
+          "correspondence": "A single sign precedes all coordinate assignments. The complete anchor graph uses the same auxiliary points. Equality at all real assignments gives the polynomial identity.",
+          "definitions": "Fix $d\\ge2$ and a simple graph on $n\\ge d+1$ vertices with $dn-\\binom{d+1}2$ edges that can be completed by adding one edge at a time to form a new $K_{d+2}$. Recursively split along separators of size $d$, allocating missing separator edges between sides so each remains minimally weakly saturated. Stop at $d+1$ vertices. For a leaf set $A$, let $[A]$ be the determinant with columns $(p(v),1)$ in increasing label order.",
+          "hypotheses": "The edge count and completion are imposed on the graph and each split is a legal one.",
+          "reviewer": "site-review-y6wbGAyytPknPkS8tAcjBTFyovFjFYm_EmFKvxqjCH0",
+          "scope": "p. 3, Theorem 1.4",
+          "source_statement": "Theorem 1.4. Let r≥4 and let Gbe a minimally Kr-weakly saturated graph on at least\nr−1 vertices. Then the pure condition polynomial of G is\n$P_G=\\pm\\prod_{A\\in\\mathcal A(G)}[A]$."
+        },
+        "dependencies": "Matrix determinants, finite embeddings, multisets and inductive leaves.",
+        "domains": "Real placements and fixed orderings of labelled vertices.",
+        "evidence": {
+          "audit_sha256": "6141385a6147715cd40c2a0ad2a98af51c0478d6a63f093ebd3c6538e29ce9fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c3a53fe91d625b1aae41b51175e4c3fc93174ba2237f3f8b1e0e54f91cf7f39"
+        },
+        "nonvacuity": "The complete simplex needs no edge additions and gives the leaf case.",
+        "preparer": "site-publication-e34835f81e98dd9fe642337f5e8c622e0fb5c2eb",
+        "reviewer": "site-review-y6wbGAyytPknPkS8tAcjBTFyovFjFYm_EmFKvxqjCH0",
+        "source_sha256": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b",
+        "target_digest": "4ae4d5dbf635f4775d11341557c45c4170205c1f0e383a62cf6497a38f59aad2"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 3, Theorem 1.4",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled prove Theorem 1.4 in Section 4.",
+        "revision": "e34835f81e98dd9fe642337f5e8c622e0fb5c2eb",
+        "sha256": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b"
+      },
+      "state": "ready",
+      "target_digest": "4ae4d5dbf635f4775d11341557c45c4170205c1f0e383a62cf6497a38f59aad2"
     }
   }
 }
