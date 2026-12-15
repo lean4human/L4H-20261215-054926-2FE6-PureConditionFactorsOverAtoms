@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FE6-PureConditionFactorsOverAtoms",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4ae4d5dbf635f4775d11341557c45c4170205c1f0e383a62cf6497a38f59aad2",
+      "source": {
+        "revision": "e34835f81e98dd9fe642337f5e8c622e0fb5c2eb",
+        "path": "README.md",
+        "sha256": "31553699a34052f2932a7b28f6ca8490589c43db425388509f8b9603da90a56b",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 3, Theorem 1.4",
+        "prior_credit": "Dubin and Peled prove Theorem 1.4 in Section 4."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every such decomposition, the normalized pure condition of the graph is $\\pm\\prod_A[A]$ over the distinct leaf sets. Equivalently, the tied rigidity determinant equals this product times the tied determinant on the complete graph of anchors, up to one overall sign.",
+          "title": "Factorization of the pure condition over atoms",
+          "value": "The factorization identifies individual leaf sets in a graph polynomial."
+        },
+        "zh": {
+          "statement": "任意这样的分解均给出归一化纯条件 $\\pm\\prod_A[A]$，乘积取遍不同叶集。等价地，固定锚点后的刚性行列式等于此乘积乘以锚点完全图的对应行列式，允许相差一个整体符号。",
+          "title": "纯条件多项式按原子分解",
+          "value": "分解公式从图的多项式中识别各个叶顶点集。"
+        }
+      }
+    }
+  }
 }
